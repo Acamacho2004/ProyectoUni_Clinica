@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProyectoClinica.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,10 +9,18 @@ namespace ProyectoClinica.Controllers
 {
     public class FacturaController : Controller
     {
-        // GET: Factura
+        private readonly ApplicationDbContext _context;
+
+        public FacturaController()
+        {
+            _context = new ApplicationDbContext();
+        }
+        // GET: Descuento
+        
         public ActionResult Index()
         {
-            return View();
+            var listaRegistros = _context.Factura.ToList();
+            return View(listaRegistros);
         }
 
         // GET: Factura/Details/5
