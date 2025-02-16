@@ -1,7 +1,9 @@
 ﻿using ProyectoClinica.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
@@ -23,9 +25,19 @@ namespace ProyectoClinica.Controllers
         }
 
         // GET: Departamentos/Details/5
-        public ActionResult Details(int id)
+        public async Task<ActionResult> Details(int? id)
         {
-            return View();
+            if (id == null)
+                return View();
+
+            var departamentos = _context.Departamentos.Find(id);
+
+            if (departamentos == null)
+            {
+                return View(departamentos);
+            }
+
+            return View(departamentos);
         }
 
         // GET: Departamentos/Create
@@ -76,23 +88,28 @@ namespace ProyectoClinica.Controllers
         // GET: Departamentos/Edit/5
         public ActionResult Edit(int id)
         {
-            return View();
+            var departamentos = _context.Departamentos.Find(id);
+
+            if (departamentos == null)
+            {
+                return new HttpStatusCodeResult(System.Net.HttpStatusCode.NotFound);
+            }
+
+            return View(departamentos);
         }
 
         // POST: Departamentos/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public async Task<ActionResult> Edit(Departamentos departamentos)
         {
-            try
+            if (ModelState.IsValid)
             {
-                // TODO: Add update logic here
-
+                _context.Entry(departamentos).State = EntityState.Modified;
+                _context.SaveChanges();
                 return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
+
+            return View(departamentos);
         }
 
         // GET: Departamentos/Delete/5
