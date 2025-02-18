@@ -15,7 +15,9 @@
 
 <p>
     @Html.ActionLink("Create New", "Create")
+    @Html.ActionLink("Ver Gastos", "VistaGastos")
 </p>
+
 
 <style>
     .btn-pago {
@@ -185,21 +187,21 @@
                     else if ((item.Tipo_Registro.Nombre == "Ingreso" || item.Tipo_Registro.Nombre == "Egreso") && item.Conta_pago == "En Proceso")
                     {
                         <a href="@Url.Action("IndexProveedor", "PagosXNomina", new { id = item.Id_Contabilidad })" class="btn-pago">
-                        Analisis de Nómina
-                         </a>
+                            Analisis de Nómina
+                        </a>
                     }
 
 
                 </td>
                 @*<td>
-                    @if (item.Tipo_Registro.Nombre == "Ingreso" || item.Tipo_Registro.Nombre == "Egreso")
-                    {
-                        <br />
-                        <a href="@Url.Action("Index", "PagosXNomina", new { id = item.Conta_pago })" class="btn-pago">
-                            Análisis de nómina
-                        </a>
-                    }
-                </td>*@
+                        @if (item.Tipo_Registro.Nombre == "Ingreso" || item.Tipo_Registro.Nombre == "Egreso")
+                        {
+                            <br />
+                            <a href="@Url.Action("Index", "PagosXNomina", new { id = item.Conta_pago })" class="btn-pago">
+                                Análisis de nómina
+                            </a>
+                        }
+                    </td>*@
             </tr>
         }
 
