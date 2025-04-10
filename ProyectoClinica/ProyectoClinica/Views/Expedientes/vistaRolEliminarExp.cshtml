@@ -1,0 +1,204 @@
+﻿@model ProyectoClinica.Models.AsignacionRolesTemporales
+
+@{
+    ViewBag.Title = "vistaRolEliminarExp";
+}
+
+
+<link rel="stylesheet" href="~/CSS/Crear.css" />
+<link href="~/CSS/EliminarAdmin.css" rel="stylesheet" />
+<link href="~/CSS/VistaGeneral.css" rel="stylesheet" />
+<link href="~/CSS/Detalles.css" rel="stylesheet" />
+
+<body>
+    <div class="container-fluid">
+        <!-- Contenedor de notificaciones -->
+        <div id="notificationContainer" class="notification-container"></div>
+
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="sidebar">
+                    <div class="p-3 d-flex justify-content-center">
+                        <img src="~/Imagenes/Logo.png" alt="Centro Integral Santo Domingo Logo" class="img-fluid" style="max-width: 195px; height: auto;" />
+                    </div>
+
+                    <center><div class="nav-header">Plataforma</div></center>
+                    <div class="nav-item">
+                        <a class="nav-link">
+                            <div>
+                                Navegación
+                            </div>
+                        </a>
+                        <ul class="submenu">
+                            <br />
+                            <a href="@Url.Action("Index", "Inventario")" class="nav-link">
+                                <i class="fas fa-boxes"></i> Inventario
+                            </a>
+                            <br />
+                            <a href="@Url.Action("VistaCON", "Contabilidad")" class="nav-link">
+                                <i class="fas fa-calculator"></i> Contabilidad
+                            </a>
+                            <br />
+                            <a href="@Url.Action("VistaAdmRep", "Reporte")" class="nav-link">
+                                <i class="fas fa-chart-line"></i> Reportes
+                            </a>
+                        </ul>
+                    </div>
+
+                    <hr />
+
+                    <div class="nav-item">
+                        <a class="nav-link">
+                            <div>
+                                Administración
+                            </div>
+                        </a>
+                        <ul class="submenu">
+                            <a href="@Url.Action("Administrativo", "Administrativos")" class="nav-link">
+                                <i class="fas fa-user-tie"></i> Administrativo
+                            </a>
+                            <br />
+                            <a href="@Url.Action("Empleados", "Empleados")" class="nav-link">
+                                <i class="fas fa-users"></i> Empleados
+                            </a>
+                            <br />
+                            <a href="@Url.Action("Expedientes", "Expedientes")" class="nav-link">
+                                <i class="fas fa-folder-open"></i> Expedientes
+                            </a>
+                            <br />
+                            <a href="@Url.Action("VistaCAdmin", "Cita")" class="nav-link">
+                                <i class="fas fa-calendar-check"></i> Citas
+                            </a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 ms-auto button-container">
+                <div class="container-form">
+                    <h2 class="page-title">Eliminar Asignación de Roles</h2>
+
+                    <div class="warning-message">
+                        <i class="fas fa-exclamation-triangle"></i> ¿Está seguro de que desea eliminar esta asignación de roles? Esta acción no se puede deshacer.
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="form-section">
+                            <legend>Información del Usuario</legend>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ApplicationUser.Nombre, "Usuario", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.ApplicationUser.Nombre)</div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.UsuarioAsignado.Nombre, "Usuario Asignado", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.UsuarioAsignado.Nombre)</div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Departamentos.Nomb[REDACTED], "Departamento", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.Departamentos.Nomb[REDACTED])</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <legend>Fechas de Asignación</legend>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Fecha_Inicio, "Fecha de Inicio", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.Fecha_Inicio)</div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Fecha_Fin, "Fecha Final", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.Fecha_Fin)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <legend>Detalles Adicionales</legend>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Estado, "Estado", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.Estado)</div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Motivo, "Motivo", htmlAttributes: new { @class = "control-label" })
+                                    <div class="info-value">@Html.DisplayFor(model => model.Motivo)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @using (Html.BeginForm("ConfirmarEliminacion", "Empleados", new { id = Model.Id_AsignacionRoles }, FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="form-group text-center">
+                                <input type="submit" value="Eliminar" class="btn-primary" />
+                                @Html.ActionLink("Regresar a la Lista", "vistaRolEmpleado", null, new { @class = "btn-secondary" })
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Función para mostrar notificaciones
+        function showNotification(message, type) {
+            const notificationContainer = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-header">
+                    <h5 class="notification-title">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                        ${type === 'success' ? 'Éxito' : 'Error'}
+                    </h5>
+                    <button class="notification-close">&times;</button>
+                </div>
+                <div class="notification-body">
+                    ${message}
+                </div>
+            `;
+
+            notificationContainer.appendChild(notification);
+
+            // Eliminar la notificación después de 5 segundos
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Manejar el cierre de notificaciones
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('notification-close')) {
+                e.target.closest('.notification').remove();
+            }
+        });
+
+        // Toggle submenu functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function () {
+                const submenu = this.nextElementSibling;
+                if (submenu) {
+                    submenu.classList.toggle('active');
+                    this.classList.toggle('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
