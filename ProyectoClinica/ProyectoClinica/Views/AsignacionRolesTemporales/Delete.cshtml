@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="~/CSS/Crear.css" />
 <link href="~/CSS/EliminarAdmin.css" rel="stylesheet" />
 <link href="~/CSS/VistaGeneral.css" rel="stylesheet" />
+<link href="~/CSS/Detalles.css" rel="stylesheet" />
 
 <body>
     <div class="container-fluid">
@@ -140,10 +141,10 @@
                         @using (Html.BeginForm())
                         {
                             @Html.AntiForgeryToken()
-                            <div class="form-group text-center">
-                                <input type="submit" value="Eliminar" class="btn-primary" />
-                                @Html.ActionLink("Regresar a la Lista", "Index", null, new { @class = "btn-secondary" })
-                            </div>
+                                 <div class="form-group text-center">
+                                     <input type="submit" value="Eliminar" class="btn-primary" />
+                                         @Html.ActionLink("Regresar a la Lista", "Index", null, new { @class = "btn-secondary" })
+                                   </div>
                         }
                     </div>
                 </div>
