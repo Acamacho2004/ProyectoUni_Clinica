@@ -90,7 +90,7 @@
                             <div class="form-grid">
                                 <div class="form-group">
                                     @Html.LabelFor(model => model.Nomb[REDACTED], "Nombre del Departamento", new { @class = "control-label" })
-                                    @Html.DropDownListFor(model => model.Nomb[REDACTED], new SelectList(new[] { "Departamento Médico General", "Pediatría", "Ginecología y Obstetricia", "Dermatología", "Odontología", "Administración y Finanzas" }), "Seleccione una opción", new { @class = "form-control", id = "Nomb[REDACTED]" })
+                                    @Html.DropDownListFor(model => model.Nomb[REDACTED], new SelectList(new[] { "Usuario", "Medico", "Auditor", "Secretaria", "Contador", "Administrador" }), "Seleccione una opción", new { @class = "form-control", id = "Nomb[REDACTED]" })
                                 </div>
 
                                 <div class="form-group">
